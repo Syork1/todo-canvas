@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { DragDropProvider } from '@dnd-kit/react';
 import { Squircle } from "@squircle-js/react";
-import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
-import {DragDropProvider} from '@dnd-kit/react';
-import TaskForm from './TaskForm'
-import missing from './assets/missing.png'
-import './App.css'
-import TaskItem from './TaskItem'
+import { useState } from 'react';
+import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
+import './App.css';
+import TaskForm from './TaskForm';
+import TaskItem from './TaskItem';
+import Logo from './assets/Logo.png';
 
 function App() {
   const [IsFormOpen, setIsFormOpen] = useState(false)
@@ -54,8 +54,8 @@ function App() {
       <header
       className="header"
       >
-        <img src={missing} 
-        className="logo" width="60" height="60" alt="Logo"/>
+          <img src={Logo} 
+          className="logo" width="60" height="60" alt="Logo"/>
 
         <Squircle
         className = "login-button"

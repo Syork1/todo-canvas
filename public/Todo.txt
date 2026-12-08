@@ -1,0 +1,5 @@
+Set up login + sign up screens
+hook up to DB
+add arrows between task items
+add background visuals
+Create/find good logo
