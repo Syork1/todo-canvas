@@ -5,10 +5,12 @@ import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 import './App.css';
 import TaskForm from './TaskForm';
 import TaskItem from './TaskItem';
+import Login from './Login';
+import SignUp from './SignUp'
 import Logo from './assets/Logo.png';
 
 function App() {
-  const [IsFormOpen, setIsFormOpen] = useState(false)
+  const [openForm, setOpenForm] = useState('none')
   const [tasks, setTasks] = useState([])
   const [dragDisabled, setDragDisabled] = useState(false)
 
@@ -46,7 +48,7 @@ function App() {
       <button
       className="add-task-button"
       aria-label="Create new task"
-      onClick={() => setIsFormOpen(true)}
+      onClick={() => setOpenForm('task')}
       >
         +
       </button>
@@ -59,7 +61,7 @@ function App() {
 
         <Squircle
         className = "login-button"
-        onClick={() => console.log("Login clicked")}
+        onClick={() => setOpenForm('login')}
         cornerRadius={30}
         cornerSmoothing={0.3}>
           Log in
@@ -67,17 +69,25 @@ function App() {
 
         <Squircle
         className = "sign-up-button"
-        onClick={() => console.log("Signup clicked")}
+        onClick={() => setOpenForm('signup')}
         cornerRadius={30}
         cornerSmoothing={0.9}>
           Sign up
         </Squircle>
       </header>
 
-      {IsFormOpen && 
+      {openForm == 'task' && 
         <TaskForm 
-        onClose={()=>setIsFormOpen(false)}
+        onClose={()=>setOpenForm('none')}
         onAddTask={(task)=>handleAddTask(task)}/>}
+
+      {openForm == 'login' && 
+        <Login 
+        onClose={()=>setOpenForm('none')}/>}
+
+      {openForm == 'signup' && 
+        <SignUp 
+        onClose={()=>setOpenForm('none')}/>}
 
 
       <TransformWrapper
