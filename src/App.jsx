@@ -30,7 +30,7 @@ function App() {
 
     
 
-    setTasks((prevTasks) =>
+    setTasks((prevTasks) => 
       prevTasks.map((task) =>
         String(task.id) === String(source.id)
           ? {
@@ -127,6 +127,7 @@ function App() {
                 dueDate = {task.dueDate}
                 x = {task.x}
                 y = {task.y}
+                desc = {task.desc}
                 />
               ))}
 
