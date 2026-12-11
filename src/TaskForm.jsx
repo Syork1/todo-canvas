@@ -3,19 +3,22 @@ import { Squircle } from "@squircle-js/react";
 
 
 
-function TaskForm({onClose, onAddTask}){
-    const [name, setName] = useState('')
-    const [dueDate, setDueDate] = useState('')
-    const [desc, setDesc] = useState('')
+function TaskForm({onClose, onAddTask, existingTask}){
+    const [name, setName] = useState(existingTask?.name ?? '')
+    const [dueDate, setDueDate] = useState(existingTask?.dueDate ?? '')
+    const [desc, setDesc] = useState(existingTask?.desc ?? '')
+
 
     function handleSubmit(event){
         event.preventDefault();
 
-        if (name == ''){
-            onAddTask({name:'New Task', dueDate, x:0, y:100, id:crypto.randomUUID(), desc});
-        } else{
-            onAddTask({name, dueDate, x:0, y:100, id:crypto.randomUUID(), desc});
-        }
+        onAddTask({
+            name: name || 'New Task', 
+            dueDate, 
+            x:existingTask?.x ?? 0, 
+            y:existingTask?.y ?? 100, 
+            id: existingTask?.id ?? crypto.randomUUID(), 
+            desc});
         
 
         onClose();

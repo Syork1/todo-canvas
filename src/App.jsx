@@ -13,9 +13,11 @@ function App() {
   const [openForm, setOpenForm] = useState('none')
   const [tasks, setTasks] = useState([])
   const [dragDisabled, setDragDisabled] = useState(false)
+  const [existingTask, setExistingTask] = useState(null)
 
-  function handleAddTask(task){
-    setTasks(prevTasks => [...prevTasks, task])
+  function handleAddTask(updatedTask){
+    setTasks((prevTasks) => existingTask ?  prevTasks.map((task) => task.id === existingTask.id ? updatedTask : task)
+    : [...prevTasks, updatedTask]);
   }
 
   function handleDragEnd(event, scale) {
@@ -43,12 +45,19 @@ function App() {
     );
   }
 
+  function onClickTaskItem(task){
+    setExistingTask(task) 
+    setOpenForm('task')
+  }
+
   return (
     <>
       <button
       className="add-task-button"
       aria-label="Create new task"
-      onClick={() => setOpenForm('task')}
+      onClick={() => {setOpenForm('task')
+          setExistingTask(null)
+      }}
       >
         +
       </button>
@@ -78,8 +87,11 @@ function App() {
 
       {openForm == 'task' && 
         <TaskForm 
-        onClose={()=>setOpenForm('none')}
-        onAddTask={(task)=>handleAddTask(task)}/>}
+        onClose={()=>{
+          setExistingTask(null)
+          setOpenForm('none')}}
+        onAddTask={(task)=>handleAddTask(task)}
+        existingTask={existingTask}/>}
 
       {openForm == 'login' && 
         <Login 
@@ -128,6 +140,7 @@ function App() {
                 x = {task.x}
                 y = {task.y}
                 desc = {task.desc}
+                onClick={() => onClickTaskItem(task)}
                 />
               ))}
 

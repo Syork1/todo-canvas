@@ -411,6 +411,7 @@ body {
 .task-item.is-dragging {
   cursor: grabbing;
   z-index: 1000;
+  
 }
 
 .task-workspace {

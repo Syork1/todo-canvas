@@ -1,7 +1,7 @@
 import { Squircle } from "@squircle-js/react";
 import {useDraggable} from '@dnd-kit/react';
 
-function TaskItem({id, name, dueDate, x, y, desc}){
+function TaskItem({id, name, dueDate, x, y, desc, onClick}){
 
     const {ref, isDragging} = useDraggable({
         id
@@ -10,6 +10,7 @@ function TaskItem({id, name, dueDate, x, y, desc}){
     return(
         <div 
         ref={ref}
+        onClick={() => onClick()}
         data-no-pan
         className = {`task-item ${isDragging ? "is-dragging" : ""}`}
         style={{
