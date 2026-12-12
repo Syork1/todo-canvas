@@ -15,9 +15,32 @@ function App() {
   const [dragDisabled, setDragDisabled] = useState(false)
   const [existingTask, setExistingTask] = useState(null)
 
-  function handleAddTask(updatedTask){
+  async function handleAddTask(updatedTask){
+    const isEditing = Boolean(existingTask);
+
+    const response = await fetch(
+      isEditing 
+      ? `http://localhost:3001/api/tasks/${existingTask.id}`
+      : 'http://localhost:3001/api/tasks', 
+      {
+        method: isEditing ? 'PUT' : 'POST', 
+        headers: { 'Content-Type': 'application/json'},
+        body: JSON.stringify(updatedTask)
+      }
+    );
+
+    if (!response.ok) {
+      console.error('Could not save task:', await response.text());
+      return;
+    }
+
+
+    const savedTask = await response.json();
+
     setTasks((prevTasks) => existingTask ?  prevTasks.map((task) => task.id === existingTask.id ? updatedTask : task)
     : [...prevTasks, updatedTask]);
+
+    
   }
 
   function handleDragEnd(event, scale) {
