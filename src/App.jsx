@@ -95,10 +95,13 @@ function App() {
 
         {loggedIn && <>
 
-          <p>Hello, {username}</p> 
+          <header
+          className = "hello-header" >
+            Hello, {username}
+          </header> 
 
           <Squircle
-          className = "login-button"
+          className = "logout-button"
           onClick={() => {setUsername('')
                           setLoggedIn(false)
           }}
@@ -107,23 +110,29 @@ function App() {
             Log out
           </Squircle></>}
 
-        {!loggedIn && <>
-          <Squircle
-          className = "login-button"
-          onClick={() => setOpenForm('login')}
-          cornerRadius={30}
-          cornerSmoothing={0.3}>
-            Log in
-          </Squircle>
+        {!loggedIn && 
+          <>
+            <header
+            className = "hello-header" >
+            Log in to save tasks
+            </header> 
+            <Squircle
+            className = "login-button"
+            onClick={() => setOpenForm('login')}
+            cornerRadius={30}
+            cornerSmoothing={0.3}>
+              Log in
+            </Squircle>
 
-          <Squircle
-          className = "sign-up-button"
-          onClick={() => setOpenForm('signup')}
-          cornerRadius={30}
-          cornerSmoothing={0.9}>
-            Sign up
-          </Squircle>
-        </>}
+            <Squircle
+            className = "sign-up-button"
+            onClick={() => setOpenForm('signup')}
+            cornerRadius={30}
+            cornerSmoothing={0.9}>
+              Sign up
+            </Squircle>
+          </>
+        }
       </header>
 
       {openForm == 'task' && 

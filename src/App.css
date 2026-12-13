@@ -229,7 +229,7 @@ body {
 
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
 
   background-color: rgb(222, 222, 224);
   color: rgb(204, 21, 21);
@@ -562,4 +562,41 @@ body {
 
   cursor: pointer;
   z-index: 201;
+}
+
+.hello-header {
+  color: rgb(0, 0, 0);
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  left: 50%;
+  transform: translateX(-50%);
+  margin:0;
+  white-space: nowrap;
+  position:absolute;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.logout-button {
+  position: fixed;
+  right: 30px;
+  width: 140px;
+  height: 60px;
+  border: none;
+  border-radius: 35%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #E3C09C;
+  color: rgb(0, 0, 0);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+
+  cursor: pointer;
+  z-index: 101;
 }
