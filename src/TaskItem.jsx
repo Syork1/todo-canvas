@@ -1,7 +1,7 @@
 import { Squircle } from "@squircle-js/react";
 import {useDraggable} from '@dnd-kit/react';
 
-function TaskItem({id, name, dueDate, x, y, desc, onClick}){
+function TaskItem({id, name, dueDate, x, y, desc, owner, onClick}){
 
     const {ref, isDragging} = useDraggable({
         id

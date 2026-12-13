@@ -3,18 +3,35 @@ import { Squircle } from "@squircle-js/react";
 
 
 
-function Login({onClose}){
-    const [username, setUsername] = useState('')
+function Login({onClose, onLogin}){
+    const [identifier, setIdentifier] = useState('')
     const [password, setPassword] = useState('')
 
-    function handleSubmit(event){
+    async function handleSubmit(event){
         event.preventDefault();
 
+        try{
+            const response = await fetch('http://localhost:3001/api/login',
+            {
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json'},
+            body: JSON.stringify({ identifier, password})
+            });
+            
+            const result = await response.json();
+            if(!response.ok){
+                alert(result.error || 'Log in failed')
+                return;
+            }
+
+            onLogin(result)
+            onClose();
+        } catch(err){
+            console.error('Login request failed ', err)
+        }
         
 
-        //login db call
-
-        onClose();
+    
     }
 
         return (
@@ -28,13 +45,13 @@ function Login({onClose}){
                     X
                 </button>
 
-                <p>Username</p>
+                <p>Username or Email</p>
                 <input 
                 type="text"
                 minLength={8}
                 required
-                value={username}
-                onChange={(event)=>{setUsername(event.target.value)}}>
+                value={identifier}
+                onChange={(event)=>{setIdentifier(event.target.value)}}>
                 </input>
 
                 <p>Password</p>

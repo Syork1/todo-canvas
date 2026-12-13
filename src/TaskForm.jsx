@@ -18,7 +18,8 @@ function TaskForm({onClose, onAddTask, existingTask}){
             x:existingTask?.x ?? 0, 
             y:existingTask?.y ?? 100, 
             id: existingTask?.id ?? crypto.randomUUID(), 
-            desc});
+            desc 
+            });
         
 
         onClose();

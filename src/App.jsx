@@ -14,6 +14,8 @@ function App() {
   const [tasks, setTasks] = useState([])
   const [dragDisabled, setDragDisabled] = useState(false)
   const [existingTask, setExistingTask] = useState(null)
+  const [username, setUsername] = useState('')
+  const [loggedIn, setLoggedIn] = useState(false)
 
   async function handleAddTask(updatedTask){
     const isEditing = Boolean(existingTask);
@@ -91,21 +93,37 @@ function App() {
           <img src={Logo} 
           className="logo" width="60" height="60" alt="Logo"/>
 
-        <Squircle
-        className = "login-button"
-        onClick={() => setOpenForm('login')}
-        cornerRadius={30}
-        cornerSmoothing={0.3}>
-          Log in
-        </Squircle>
+        {loggedIn && <>
 
-        <Squircle
-        className = "sign-up-button"
-        onClick={() => setOpenForm('signup')}
-        cornerRadius={30}
-        cornerSmoothing={0.9}>
-          Sign up
-        </Squircle>
+          <p>Hello, {username}</p> 
+
+          <Squircle
+          className = "login-button"
+          onClick={() => {setUsername('')
+                          setLoggedIn(false)
+          }}
+          cornerRadius={30}
+          cornerSmoothing={0.3}>
+            Log out
+          </Squircle></>}
+
+        {!loggedIn && <>
+          <Squircle
+          className = "login-button"
+          onClick={() => setOpenForm('login')}
+          cornerRadius={30}
+          cornerSmoothing={0.3}>
+            Log in
+          </Squircle>
+
+          <Squircle
+          className = "sign-up-button"
+          onClick={() => setOpenForm('signup')}
+          cornerRadius={30}
+          cornerSmoothing={0.9}>
+            Sign up
+          </Squircle>
+        </>}
       </header>
 
       {openForm == 'task' && 
@@ -118,7 +136,11 @@ function App() {
 
       {openForm == 'login' && 
         <Login 
-        onClose={()=>setOpenForm('none')}/>}
+        onClose={()=>setOpenForm('none')}
+        onLogin={(user)=>{
+          setUsername(user.username);
+          setLoggedIn(true);
+        }}/>}
 
       {openForm == 'signup' && 
         <SignUp 

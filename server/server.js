@@ -11,12 +11,12 @@ app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
 
 app.post('/api/tasks', async (req, res) => {
-    const { id, name, desc, x, y, dueDate} = req.body;
+    const { id, name, desc, x, y, dueDate, owner} = req.body;
 
     try {
         const [task] = await sql`
             INSERT INTO notes (id, name, description, x, y, date, owner)
-            VALUES (${id}, ${name}, ${desc}, ${x}, ${y}, ${dueDate || null}, ${"test"})
+            VALUES (${id}, ${name}, ${desc}, ${x}, ${y}, ${dueDate || null}, ${owner})
             RETURNING id, name, description, x, y, date, owner
         `;
         res.json(task);
@@ -70,23 +70,23 @@ app.post('/api/signup', async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
-{/*
-app.pull('/api/signup', async (req, res) => {
-    const { username, password} = req.body;
-
-    var salt = bcrypt.genSaltSync(10);
-    var hashed = bcrypt.hashSync(password, salt)
+app.post('/api/login', async (req, res) => {
+    const { identifier, password} = req.body;
     try {
         const [user] = await sql`
-            INSERT INTO accounts (username, password)
-            VALUES (${username}, ${hashed})
-            RETURNING username, password
+            SELECT username, email, password as hashed
+            FROM accounts
+            WHERE email = ${identifier}
+                OR username = ${identifier}
+            LIMIT 1
         `;
-        res.json(user);
+        if (!user || !(await bcrypt.compare(password, user.hashed))) {
+            return res.status(401).json({ error: 'Invalid username/email or password' });
+        }
+        res.json({username: user.username, email: user.email});
     } catch (err) {
         console.error('POST /api/signup failed:', err);
         res.status(500).json({ error: err.message });
     }
 });
- */}
 app.listen(3001, () => console.log('API listening on port 3001'));
