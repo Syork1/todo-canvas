@@ -495,7 +495,7 @@ body {
 
 .signup-form {
   width: 400px;
-  height: 400px;
+  height: 500px;
   position: fixed;
   top: 100px;
   left: 50%;
@@ -545,7 +545,7 @@ body {
   height: 40px;
   border: none;
   border-radius: 35%;
-  top: 350px;
+  top: 450px;
 
   left: 50%;
   transform: translateX(-50%);

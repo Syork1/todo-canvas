@@ -5,17 +5,27 @@ import { Squircle } from "@squircle-js/react";
 
 function SignUp({onClose}){
     const [username, setUsername] = useState('')
+    const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [password2, setPassword2] = useState('')
+    const [errors, setErrors] = useState('')
 
-    function handleSubmit(event){
+    async function handleSubmit(event){
         event.preventDefault();
 
-        
+        const response = await fetch('http://localhost:3001/api/signup',
+        {
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json'},
+            body: JSON.stringify({username, email, password})
+            }
+        );
 
-        //signup db call
-
-        onClose();
+        if (response){
+            onClose();
+        } else{
+            
+        }
     }
 
         return (
@@ -36,6 +46,15 @@ function SignUp({onClose}){
                 required
                 value={username}
                 onChange={(event)=>{setUsername(event.target.value)}}>
+                </input>
+
+                <p>Email</p>
+                <input 
+                type="text"
+                minLength={8}
+                required
+                value={email}
+                onChange={(event)=>{setEmail(event.target.value)}}>
                 </input>
 
                 <p>Password</p>
