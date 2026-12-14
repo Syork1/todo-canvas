@@ -64,7 +64,22 @@ app.post('/api/signup', async (req, res) => {
             VALUES (${username}, ${email}, ${hashed})
             RETURNING username, email
         `;
-        res.json(user);
+
+        const tasks = await sql`
+            SELECT
+                id,
+                name, 
+                description AS desc,
+                x,
+                y,
+                date AS "dueDate",
+                owner,
+                color
+            FROM notes
+            WHERE owner = ${user.username}`;
+
+
+        res.json({username: user.username, email: user.email, tasks: tasks});
     } catch (err) {
         console.error('POST /api/signup failed:', err);
         res.status(500).json({ error: err.message });

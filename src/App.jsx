@@ -183,7 +183,14 @@ function App() {
 
       {openForm == 'signup' && 
         <SignUp 
-        onClose={()=>setOpenForm('none')}/>}
+        onClose={()=>setOpenForm('none')}
+        onSignup={(user)=>{
+          setTasks([]);
+          setUsername(user.username)
+          setLoggedIn(true)
+          setOpenForm('none')
+        }
+        }/>}
 
 
       <TransformWrapper

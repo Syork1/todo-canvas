@@ -3,7 +3,7 @@ import { Squircle } from "@squircle-js/react";
 
 
 
-function SignUp({onClose}){
+function SignUp({onClose, onSignup}){
     const [username, setUsername] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -20,8 +20,10 @@ function SignUp({onClose}){
             }
         );
 
-        if (response){
-            onClose();
+        const user = await response.json();
+
+        if (response.ok){
+            onSignup(user);
         } else{
             
         }
