@@ -132,9 +132,10 @@ function App() {
 
       <header
       className="header"
-      >
+      > {/*
           <img src={Logo} 
           className="logo" width="60" height="60" alt="Logo"/>
+          */}
 
         {loggedIn && <>
 
