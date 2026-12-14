@@ -308,6 +308,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  animation: slide-up-fade-in 0.3s ease-out forwards;
 }
 
 .task-form input{
@@ -338,6 +339,13 @@ body {
 
   cursor: pointer;
   z-index: 201;
+}
+
+.task-form textarea{
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  box-sizing: border-box;
 }
 
 .task-form .confirm-button {
@@ -428,7 +436,6 @@ body {
   position: fixed;
   top: 100px;
   left: 50%;
-  transform: translateX(-50%);
   z-index: 200;
   padding: 24px;
   background: white;
@@ -436,6 +443,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  animation: slide-up-fade-in 0.3s ease-out forwards;
 }
 
 .login-form input{
@@ -499,7 +507,6 @@ body {
   position: fixed;
   top: 100px;
   left: 50%;
-  transform: translateX(-50%);
   z-index: 200;
   padding: 24px;
   background: white;
@@ -507,6 +514,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  animation: slide-up-fade-in 0.3s ease-out forwards;
 }
 
 .signup-form input{
@@ -599,4 +607,16 @@ body {
 
   cursor: pointer;
   z-index: 101;
+}
+
+@keyframes slide-up-fade-in {
+  0% {
+    transform: translate(-50%, 30px);
+    opacity: 0;
+  }
+  100%{
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
 }

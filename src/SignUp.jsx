@@ -8,7 +8,6 @@ function SignUp({onClose}){
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [password2, setPassword2] = useState('')
-    const [errors, setErrors] = useState('')
 
     async function handleSubmit(event){
         event.preventDefault();

@@ -43,12 +43,13 @@ function TaskForm({onClose, onAddTask, existingTask}){
                 onChange={(event)=>{setName(event.target.value)}}>
                 </input>
 
-                <input 
+                <textarea
+                rows={4}
                 type="text"
                 value={desc}
                 placeholder="Description"
                 onChange={(event)=>{setDesc(event.target.value)}}>
-                </input>
+                </textarea>
 
                 <input
                 type="date"
