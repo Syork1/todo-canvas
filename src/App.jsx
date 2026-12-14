@@ -194,7 +194,9 @@ function App() {
                 x = {task.x}
                 y = {task.y}
                 desc = {task.desc}
-                onClick={() => onClickTaskItem(task)}
+                color = {task.color}
+                onClick={() => onClickTaskItem(task)
+                }
                 />
               ))}
 

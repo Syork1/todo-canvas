@@ -11,13 +11,13 @@ app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
 
 app.post('/api/tasks', async (req, res) => {
-    const { id, name, desc, x, y, dueDate, owner} = req.body;
+    const { id, name, desc, x, y, dueDate, owner, color} = req.body;
 
     try {
         const [task] = await sql`
-            INSERT INTO notes (id, name, description, x, y, date, owner)
-            VALUES (${id}, ${name}, ${desc}, ${x}, ${y}, ${dueDate || null}, ${owner})
-            RETURNING id, name, description, x, y, date, owner
+            INSERT INTO notes (id, name, description, x, y, date, owner, color)
+            VALUES (${id}, ${name}, ${desc}, ${x}, ${y}, ${dueDate || null}, ${owner}, ${color})
+            RETURNING id, name, description, x, y, date, owner, color
         `;
         res.json(task);
     } catch (err) {
@@ -27,7 +27,7 @@ app.post('/api/tasks', async (req, res) => {
 });
 
 app.put('/api/tasks/:id', async (req, res) => {
-  const {name, desc, x, y, dueDate} = req.body;
+  const {name, desc, x, y, dueDate, owner, color} = req.body;
   const {id} = req.params;
 
   try {
@@ -38,7 +38,8 @@ app.put('/api/tasks/:id', async (req, res) => {
         x = ${x},
         y = ${y},
         date = ${dueDate || null},
-        owner = ${"test"}
+        owner = ${owner}
+        color = ${color}
     WHERE id = ${id}
     RETURNING name, description, x, y, date, owner
     `;
@@ -84,6 +85,12 @@ app.post('/api/login', async (req, res) => {
             return res.status(401).json({ error: 'Invalid username/email or password' });
         }
         res.json({username: user.username, email: user.email});
+
+
+
+
+
+        
     } catch (err) {
         console.error('POST /api/signup failed:', err);
         res.status(500).json({ error: err.message });

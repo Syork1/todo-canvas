@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Squircle } from "@squircle-js/react";
 
-
+const colors = ["#E3C09C", "#698de7", "#6acd81", "#b684dc", "#eed583", "#50deae", "#c746c2"];
 
 function TaskForm({onClose, onAddTask, existingTask}){
     const [name, setName] = useState(existingTask?.name ?? '')
     const [dueDate, setDueDate] = useState(existingTask?.dueDate ?? '')
     const [desc, setDesc] = useState(existingTask?.desc ?? '')
+    const [color, setColor] = useState(existingTask?.color ?? colors[0])
 
 
     function handleSubmit(event){
@@ -18,7 +19,8 @@ function TaskForm({onClose, onAddTask, existingTask}){
             x:existingTask?.x ?? 0, 
             y:existingTask?.y ?? 100, 
             id: existingTask?.id ?? crypto.randomUUID(), 
-            desc 
+            desc,
+            color
             });
         
 
@@ -57,6 +59,22 @@ function TaskForm({onClose, onAddTask, existingTask}){
                 onChange={(event)=>{setDueDate(event.target.value)}}>
                 </input>
 
+                <div className='color-options'>
+                    {colors.map((swatchColor) => (
+                    <button
+                        key = {swatchColor}
+                        type = 'button'
+                        className={`task-color ${color === swatchColor ? "selected" : ""}`}
+                        style ={{backgroundColor: swatchColor}}
+                        onClick={()=>setColor(swatchColor)}
+                        aria-label={`Choose ${swatchColor}`}
+                        aria-pressed={color === swatchColor}
+                    />
+                ))}
+                </div>
+                
+                
+
                 <Squircle
                 asChild
                 cornerRadius={20}
@@ -67,7 +85,6 @@ function TaskForm({onClose, onAddTask, existingTask}){
                         Confirm
                     </button>
                 </Squircle>
-
             </form>
         );
 }
