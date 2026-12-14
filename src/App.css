@@ -341,6 +341,30 @@ body {
   z-index: 201;
 }
 
+.task-form .🗑Button {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 35%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #E3C09C;
+  color: rgb(0, 0, 0);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+
+  cursor: pointer;
+  z-index: 201;
+}
+
+
 .task-form textarea{
   width: 100%;
   padding: 14px;

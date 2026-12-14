@@ -53,6 +53,26 @@ app.put('/api/tasks/:id', async (req, res) => {
     }
 }); 
 
+app.delete('/api/tasks/:id', async (req, res) => {
+    const {id} = req.params;
+
+    try{
+        const [deletedTask] = await sql`
+        DELETE FROM notes
+        WHERE id = ${id}
+        RETURNING id`;
+    if (!deletedTask){
+        return res.status(404).json({error: 'Task not found '});
+        }
+    res.json({message: 'Task deleted'});
+    } catch(err){
+        console.error('DELETE api/tasks.id failed: ', err)
+        res.status(500).json({ error: err.message });
+    }
+})
+
+
+
 app.post('/api/signup', async (req, res) => {
     const { username, email, password} = req.body;
 

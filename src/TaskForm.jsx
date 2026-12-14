@@ -3,7 +3,7 @@ import { Squircle } from "@squircle-js/react";
 
 const colors = ["#E3C09C", "#698de7", "#6acd81", "#b684dc", "#eed583", "#50deae", "#c746c2"];
 
-function TaskForm({onClose, onAddTask, existingTask}){
+function TaskForm({onClose, onAddTask, onDelete, existingTask}){
     const [name, setName] = useState(existingTask?.name ?? '')
     const [dueDate, setDueDate] = useState(existingTask?.dueDate ?? '')
     const [desc, setDesc] = useState(existingTask?.desc ?? '')
@@ -37,6 +37,16 @@ function TaskForm({onClose, onAddTask, existingTask}){
                 className='xButton'>
                     X
                 </button>
+
+                {existingTask && 
+                    <button 
+                    type="button" 
+                    onClick={()=>onDelete()}
+                    className='🗑Button'>
+                        🗑
+                    </button>
+                }
+                
 
                 <input 
                 type="text"

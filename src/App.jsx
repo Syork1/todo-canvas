@@ -78,8 +78,6 @@ function App() {
     )
     );
 
-    
-
     try{
       const response = await fetch(`http://localhost:3001/api/tasks/${updatedTask.id}`, {
         method: `PUT`,
@@ -96,6 +94,23 @@ function App() {
     }
 
 
+  }
+
+  async function handleDelete(taskId){
+    if(loggedIn){
+      try{
+        const response = await fetch(`http://localhost:3001/api/tasks/${taskId}`, {
+          method: `DELETE`});
+        if (!response.ok){
+          console.error('Task could not be deleted: ');
+          return;
+        }
+    } catch(err){
+      console.error("Failed to delete task: ", err);
+      return;
+      }
+    }
+    setTasks((prevTasks)=>prevTasks.filter((task)=>String(task.id) !== String(taskId)));
   }
 
   function onClickTaskItem(task){
@@ -170,6 +185,11 @@ function App() {
           setExistingTask(null)
           setOpenForm('none')}}
         onAddTask={(task)=>handleAddTask(task)}
+        onDelete={()=>{
+          handleDelete(existingTask.id);
+          setExistingTask(null);
+          setOpenForm('none');
+        }}
         existingTask={existingTask}/>}
 
       {openForm == 'login' && 
@@ -232,8 +252,7 @@ function App() {
                 y = {task.y}
                 desc = {task.desc}
                 color = {task.color}
-                onClick={() => onClickTaskItem(task)
-                }
+                onClick={() => onClickTaskItem(task)}
                 />
               ))}
 
