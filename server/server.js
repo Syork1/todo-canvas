@@ -17,7 +17,7 @@ app.post('/api/tasks', async (req, res) => {
         const [task] = await sql`
             INSERT INTO notes (id, name, description, x, y, date, owner, color)
             VALUES (${id}, ${name}, ${desc}, ${x}, ${y}, ${dueDate || null}, ${owner}, ${color})
-            RETURNING id, name, description, x, y, date, owner, color
+            RETURNING id, name, description AS desc, x, y, date AS "dueDate", owner, color
         `;
         res.json(task);
     } catch (err) {
@@ -38,10 +38,9 @@ app.put('/api/tasks/:id', async (req, res) => {
         x = ${x},
         y = ${y},
         date = ${dueDate || null},
-        owner = ${owner}
         color = ${color}
     WHERE id = ${id}
-    RETURNING name, description, x, y, date, owner
+    RETURNING id, name, description AS desc, x, y, date AS "dueDate", owner, color
     `;
 
     if (!task){
@@ -84,13 +83,27 @@ app.post('/api/login', async (req, res) => {
         if (!user || !(await bcrypt.compare(password, user.hashed))) {
             return res.status(401).json({ error: 'Invalid username/email or password' });
         }
-        res.json({username: user.username, email: user.email});
+
+        const tasks = await sql`
+            SELECT
+                id,
+                name, 
+                description AS desc,
+                x,
+                y,
+                date AS "dueDate",
+                owner,
+                color
+            FROM notes
+            WHERE owner = ${user.username}`;
+
+        res.json({
+            username: user.username,
+            email: user.email,
+            tasks: tasks
+        })
 
 
-
-
-
-        
     } catch (err) {
         console.error('POST /api/signup failed:', err);
         res.status(500).json({ error: err.message });

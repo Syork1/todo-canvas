@@ -17,9 +17,17 @@ function App() {
   const [username, setUsername] = useState('')
   const [loggedIn, setLoggedIn] = useState(false)
 
-  async function handleAddTask(updatedTask){
-    const isEditing = Boolean(existingTask);
+  async function handleAddTask(updatedTask){  
 
+    if (!loggedIn){
+      setTasks((prevTasks) => existingTask ?  prevTasks.map((task) => task.id === existingTask.id ? updatedTask : task)
+    : [...prevTasks, updatedTask]);
+    return; // if not logged in, just save th task locally
+    }
+
+
+    const isEditing = Boolean(existingTask);
+    const taskWithOwner = {...updatedTask, owner:username}
     const response = await fetch(
       isEditing 
       ? `http://localhost:3001/api/tasks/${existingTask.id}`
@@ -27,7 +35,7 @@ function App() {
       {
         method: isEditing ? 'PUT' : 'POST', 
         headers: { 'Content-Type': 'application/json'},
-        body: JSON.stringify(updatedTask)
+        body: JSON.stringify(taskWithOwner)
       }
     );
 
@@ -39,13 +47,12 @@ function App() {
 
     const savedTask = await response.json();
 
-    setTasks((prevTasks) => existingTask ?  prevTasks.map((task) => task.id === existingTask.id ? updatedTask : task)
-    : [...prevTasks, updatedTask]);
+    setTasks((prevTasks) => existingTask ?  prevTasks.map((task) => task.id === existingTask.id ? savedTask : task)
+    : [...prevTasks, savedTask]);
 
-    
   }
 
-  function handleDragEnd(event, scale) {
+  async function handleDragEnd(event, scale) {
     setDragDisabled(false);
 
     if (event.cancelled) return;
@@ -55,19 +62,40 @@ function App() {
     const deltaX = (position.current.x - position.initial.x)/scale;
     const deltaY = (position.current.y - position.initial.y)/scale;
 
+    const movedTask = tasks.find((task=>String(task.id) === String(source.id)))
+    if (!movedTask) return;
+    const updatedTask = {
+        ...movedTask,
+        x: movedTask.x + deltaX,
+        y: movedTask.y + deltaY
+    };
+
+    setTasks((prevTasks) =>
+    prevTasks.map((task) =>
+        String(task.id) === String(source.id)
+            ? updatedTask
+            : task
+    )
+    );
+
     
 
-    setTasks((prevTasks) => 
-      prevTasks.map((task) =>
-        String(task.id) === String(source.id)
-          ? {
-              ...task,
-              x: task.x + deltaX,
-              y: task.y + deltaY,
-            }
-          : task
-      )
-    );
+    try{
+      const response = await fetch(`http://localhost:3001/api/tasks/${updatedTask.id}`, {
+        method: `PUT`,
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(updatedTask)
+      })
+      if (!response.ok){
+        console.error('task position could not b e saved: ', await response.text());
+      }
+    } catch(err){
+      console.error('Failed to save task position: ', err)
+    }
+
+
   }
 
   function onClickTaskItem(task){
@@ -104,6 +132,7 @@ function App() {
           className = "logout-button"
           onClick={() => {setUsername('')
                           setLoggedIn(false)
+                          setTasks([])
           }}
           cornerRadius={30}
           cornerSmoothing={0.3}>
@@ -147,6 +176,7 @@ function App() {
         <Login 
         onClose={()=>setOpenForm('none')}
         onLogin={(user)=>{
+          setTasks(user.tasks || [])
           setUsername(user.username);
           setLoggedIn(true);
         }}/>}
