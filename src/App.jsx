@@ -17,6 +17,7 @@ function App() {
   const [username, setUsername] = useState('')
   const [loggedIn, setLoggedIn] = useState(false)
 
+  // add new task to database or update existing task
   async function handleAddTask(updatedTask){  
 
     if (!loggedIn){
@@ -52,6 +53,7 @@ function App() {
 
   }
 
+  // move task (and its database coordinates) when finished dragging
   async function handleDragEnd(event, scale) {
     setDragDisabled(false);
 
@@ -96,6 +98,7 @@ function App() {
 
   }
 
+  // delete task from database
   async function handleDelete(taskId){
     if(loggedIn){
       try{
@@ -111,11 +114,6 @@ function App() {
       }
     }
     setTasks((prevTasks)=>prevTasks.filter((task)=>String(task.id) !== String(taskId)));
-  }
-
-  function onClickTaskItem(task){
-    setExistingTask(task) 
-    setOpenForm('task')
   }
 
   return (
@@ -159,7 +157,7 @@ function App() {
           <>
             <header
             className = "hello-header" >
-            Log in to save tasks
+              Log in to save tasks
             </header> 
             <Squircle
             className = "login-button"
@@ -213,7 +211,6 @@ function App() {
         }
         }/>}
 
-
       <TransformWrapper
       initialScale={1}
       minScale={.25}
@@ -253,7 +250,10 @@ function App() {
                 y = {task.y}
                 desc = {task.desc}
                 color = {task.color}
-                onClick={() => onClickTaskItem(task)}
+                onClick={() => {
+                  setExistingTask(task) 
+                  setOpenForm('task')
+                }}
                 />
               ))}
 
